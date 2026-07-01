@@ -1,0 +1,15 @@
+[Unit]
+Description=Hostinger VPS Dashboard
+After=network.target
+
+[Service]
+Type=simple
+User=%i
+WorkingDirectory=%h/hostinger-vps-dashboard/dashboard
+ExecStart=/usr/bin/node server.js
+Restart=on-failure
+RestartSec=5
+Environment=NODE_ENV=production
+
+[Install]
+WantedBy=multi-user.target

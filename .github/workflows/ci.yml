@@ -1,0 +1,49 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node-version: [18, 20, 22]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Use Node.js ${{ matrix.node-version }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+
+      - name: Install dependencies
+        working-directory: dashboard
+        run: npm install
+
+      - name: Check syntax
+        working-directory: dashboard
+        run: node -c server.js && node -c main.js
+
+      - name: Verify modules load
+        working-directory: dashboard
+        env:
+          HOSTINGER_API_TOKEN: test-token
+        run: |
+          node -e "
+            const ModuleRegistry = require('./src/core/ModuleRegistry');
+            const Config = require('./src/core/Config');
+            process.env.HOSTINGER_API_TOKEN = 'test';
+            process.env.DASHBOARD_PORT = '9999';
+            const config = Config.load();
+            const registry = new ModuleRegistry(config);
+            const express = require('express');
+            const app = express();
+            registry.registerAll(app, {});
+            console.log('All modules loaded successfully');
+            console.log('Modules:', registry.list().map(m => m.name).join(', '));
+          "

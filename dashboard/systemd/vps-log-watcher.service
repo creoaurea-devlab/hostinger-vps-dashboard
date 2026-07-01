@@ -1,0 +1,10 @@
+[Unit]
+Description=VPS SSH & System Log Watcher
+After=network.target ssh.service
+
+[Service]
+Type=oneshot
+ExecStart=/home/creoaurea/Desktop/_CA_DEV_MASTER/VPS/_MOVE/scripts/log-watcher.sh
+TimeoutStartSec=30
+User=creoaurea
+Group=creoaurea

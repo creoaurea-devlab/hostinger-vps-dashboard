@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VPS Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <div id="app">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="logo">
+          <svg width="28" height="28" viewBox="0 0 32 32" fill="none">
+            <rect width="32" height="32" rx="8" fill="#673DE6"/>
+            <path d="M10 22L16 10L22 22" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <line x1="12.5" y1="17.5" x2="19.5" y2="17.5" stroke="white" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <span>VPS Control</span>
+        </div>
+      </div>
+      <nav class="sidebar-nav">
+        <a href="#" class="nav-item active" data-view="overview">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+          <span>Overview</span>
+        </a>
+        <a href="#" class="nav-item" data-view="metrics">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          <span>Metrics</span>
+        </a>
+        <a href="#" class="nav-item" data-view="security">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          <span>Security</span>
+        </a>
+        <a href="#" class="nav-item" data-view="networking">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          <span>Networking</span>
+        </a>
+        <a href="#" class="nav-item" data-view="snapshots">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+          <span>Snapshots</span>
+        </a>
+        <a href="#" class="nav-item" data-view="docker">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="8" width="20" height="12" rx="2"/><path d="M6 8V4h12v4"/><line x1="6" y1="14" x2="6" y2="14"/><line x1="10" y1="14" x2="10" y2="14"/><line x1="14" y1="14" x2="14" y2="14"/><line x1="18" y1="14" x2="18" y2="14"/></svg>
+          <span>Docker</span>
+        </a>
+        <a href="#" class="nav-item" data-view="templates">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
+          <span>Templates</span>
+        </a>
+        <a href="#" class="nav-item" data-view="scripts">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+          <span>Scripts</span>
+        </a>
+        <a href="#" class="nav-item" data-view="actions">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 8v4l3 3"/><circle cx="12" cy="12" r="10"/></svg>
+          <span>Actions</span>
+        </a>
+        <a href="#" class="nav-item" data-view="ping">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"></path></svg>
+          <span>Ping Test</span>
+        </a>
+        <a href="#" class="nav-item" data-view="configs">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
+          <span>Configs</span>
+        </a>
+        <a href="#" class="nav-item" data-view="minisql">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"></ellipse><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path></svg>
+          <span>MiniSQL</span>
+        </a>
+        <a href="#" class="nav-item" data-view="cybersec">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+          <span>CyberSec</span>
+        </a>
+        <a href="#" class="nav-item" data-view="vault">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/><circle cx="12" cy="16" r="1"/></svg>
+          <span>Vault</span>
+        </a>
+        <a href="#" class="nav-item" data-view="settings">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <span>Settings</span>
+        </a>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="vm-selector">
+          <label>VPS Instance</label>
+          <select id="vm-select">
+            <option value="">Loading...</option>
+          </select>
+        </div>
+        <div class="connection-status" id="conn-status">
+          <span class="status-dot"></span>
+          <span class="status-text">Connecting...</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main">
+      <!-- Top Bar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="btn btn-ghost btn-icon" id="sidebar-toggle" title="Toggle sidebar">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <h1 id="page-title">Overview</h1>
+          <span class="vm-badge" id="vm-badge-name" style="display:none;"></span>
+        </div>
+        <div class="topbar-actions">
+          <span class="last-refresh" id="last-refresh"></span>
+          <button class="btn btn-ghost" id="widget-toggle" title="Widget mode">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="8" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/><rect x="13" y="13" width="8" height="8" rx="1"/></svg>
+            Widget
+          </button>
+          <button class="btn btn-ghost" id="refresh-btn" title="Refresh">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+            Refresh
+          </button>
+          <button class="btn btn-danger" id="stop-btn" style="display:none;">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="6" width="12" height="12" rx="1"/></svg>
+            Stop
+          </button>
+          <button class="btn btn-success" id="start-btn" style="display:none;">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20"/></svg>
+            Start
+          </button>
+          <button class="btn btn-warning" id="restart-btn" style="display:none;">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10"/></svg>
+            Restart
+          </button>
+          <button class="btn btn-ghost" id="recreate-btn" style="display:none;" title="Recreate VM from template">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 9-9"/><polyline points="3 4 3 12 11 12"/></svg>
+            Recreate
+          </button>
+        </div>
+      </header>
+
+      <!-- Widget Bar (always visible) -->
+      <div class="widget-bar" id="widget-bar">
+        <div class="widget-card" id="widget-cpu">
+          <div class="widget-header"><span class="widget-icon cpu-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/><line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="14" x2="23" y2="14"/><line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="14" x2="4" y2="14"/></svg></span><span class="widget-label">CPU</span></div>
+          <div class="widget-value" id="w-cpu-val">--<span class="unit">%</span></div>
+          <canvas class="widget-spark" id="w-cpu-spark" width="120" height="32"></canvas>
+          <div class="widget-stats"><span class="ws-min" id="w-cpu-min">--</span><span class="ws-avg" id="w-cpu-avg">--</span><span class="ws-max" id="w-cpu-max">--</span></div>
+        </div>
+        <div class="widget-card" id="widget-ram">
+          <div class="widget-header"><span class="widget-icon ram-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 19v-3"/><path d="M10 19v-3"/><path d="M14 19v-3"/><path d="M18 19v-3"/><path d="M8 11V9"/><path d="M16 11V9"/><path d="M12 11V9"/><path d="M2 15h20"/><path d="M2 7a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v1.214a4 4 0 0 0 0 7.572V15a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-.214a4 4 0 0 0 0-7.572V7z"/></svg></span><span class="widget-label">RAM</span></div>
+          <div class="widget-value" id="w-ram-val">--<span class="unit">%</span></div>
+          <canvas class="widget-spark" id="w-ram-spark" width="120" height="32"></canvas>
+          <div class="widget-stats"><span class="ws-detail" id="w-ram-detail">-- / --</span></div>
+        </div>
+        <div class="widget-card" id="widget-disk">
+          <div class="widget-header"><span class="widget-icon disk-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg></span><span class="widget-label">Disk</span></div>
+          <div class="widget-value" id="w-disk-val">--<span class="unit">%</span></div>
+          <canvas class="widget-spark" id="w-disk-spark" width="120" height="32"></canvas>
+          <div class="widget-stats"><span class="ws-detail" id="w-disk-detail">-- / --</span></div>
+        </div>
+        <div class="widget-card" id="widget-net-in">
+          <div class="widget-header"><span class="widget-icon net-in-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="7 17 17 7"/><polyline points="17 17 17 7 7 7"/></svg></span><span class="widget-label">Net In</span></div>
+          <div class="widget-value" id="w-netin-val">--<span class="unit">/s</span></div>
+          <canvas class="widget-spark" id="w-netin-spark" width="120" height="32"></canvas>
+          <div class="widget-stats"><span class="ws-detail" id="w-netin-detail">peak: --</span></div>
+        </div>
+        <div class="widget-card" id="widget-net-out">
+          <div class="widget-header"><span class="widget-icon net-out-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="7 7 17 17"/><polyline points="7 17 17 17 17 7"/></svg></span><span class="widget-label">Net Out</span></div>
+          <div class="widget-value" id="w-netout-val">--<span class="unit">/s</span></div>
+          <canvas class="widget-spark" id="w-netout-spark" width="120" height="32"></canvas>
+          <div class="widget-stats"><span class="ws-detail" id="w-netout-detail">peak: --</span></div>
+        </div>
+        <div class="widget-card" id="widget-uptime">
+          <div class="widget-header"><span class="widget-icon uptime-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span><span class="widget-label">Uptime</span></div>
+          <div class="widget-value" id="w-uptime-val">--</div>
+          <div class="widget-stats" style="margin-top:8px;"><span class="ws-detail" id="w-uptime-detail">--</span></div>
+          <div class="widget-stats"><span class="ws-detail" id="w-uptime-status">--</span></div>
+        </div>
+      </div>
+
+      <!-- Content Area -->
+      <div class="content" id="content">
+        <!-- Loading -->
+        <div id="loading" class="loading-screen">
+          <div class="spinner"></div>
+          <p>Connecting to Hostinger API...</p>
+        </div>
+
+        <!-- Error -->
+        <div id="error-screen" class="error-screen" style="display:none;">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          <h2>Connection Error</h2>
+          <p id="error-message">Could not connect to the Hostinger API.</p>
+        </div>
+
+        <!-- Overview View -->
+        <div id="view-overview" class="view" style="display:none;">
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-icon stat-purple">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+              </div>
+              <div class="stat-body">
+                <span class="stat-label">VPS Instances</span>
+                <span class="stat-value" id="stat-vms">--</span>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon stat-green">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              </div>
+              <div class="stat-body">
+                <span class="stat-label">Firewalls</span>
+                <span class="stat-value" id="stat-firewalls">--</span>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon stat-blue">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="3 12 21 12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+              </div>
+              <div class="stat-body">
+                <span class="stat-label">SSH Keys</span>
+                <span class="stat-value" id="stat-ssh-keys">--</span>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon stat-orange">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+              </div>
+              <div class="stat-body">
+                <span class="stat-label">Docker Projects</span>
+                <span class="stat-value" id="stat-projects">--</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="panels-row">
+            <div class="panel">
+              <div class="panel-header">
+                <h3>VPS Instances</h3>
+                <span class="badge" id="vms-badge">0</span>
+              </div>
+              <div class="panel-body" id="vms-list">
+                <p class="placeholder">No data loaded</p>
+              </div>
+            </div>
+            <div class="panel">
+              <div class="panel-header">
+                <h3>Recent Actions</h3>
+              </div>
+              <div class="panel-body" id="recent-actions">
+                <p class="placeholder">Select a VPS to view actions</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Metrics View -->
+        <div id="view-metrics" class="view" style="display:none;">
+          <div class="metrics-detail-grid">
+            <div class="metric-detail-card">
+              <div class="mdc-header"><span class="mdc-title">CPU Usage</span><span class="mdc-value" id="md-cpu-val">--%</span></div>
+              <canvas class="mdc-chart" id="md-cpu-chart" width="400" height="120"></canvas>
+              <div class="mdc-stats"><div><span class="mdc-stat-label">Min</span><span class="mdc-stat-val" id="md-cpu-min">--</span></div><div><span class="mdc-stat-label">Avg</span><span class="mdc-stat-val" id="md-cpu-avg">--</span></div><div><span class="mdc-stat-label">Max</span><span class="mdc-stat-val" id="md-cpu-max">--</span></div><div><span class="mdc-stat-label">Now</span><span class="mdc-stat-val" id="md-cpu-now">--</span></div></div>
+            </div>
+            <div class="metric-detail-card">
+              <div class="mdc-header"><span class="mdc-title">RAM Usage</span><span class="mdc-value" id="md-ram-val">--%</span></div>
+              <canvas class="mdc-chart" id="md-ram-chart" width="400" height="120"></canvas>
+              <div class="mdc-stats"><div><span class="mdc-stat-label">Min</span><span class="mdc-stat-val" id="md-ram-min">--</span></div><div><span class="mdc-stat-label">Avg</span><span class="mdc-stat-val" id="md-ram-avg">--</span></div><div><span class="mdc-stat-label">Max</span><span class="mdc-stat-val" id="md-ram-max">--</span></div><div><span class="mdc-stat-label">Now</span><span class="mdc-stat-val" id="md-ram-now">--</span></div></div>
+            </div>
+            <div class="metric-detail-card">
+              <div class="mdc-header"><span class="mdc-title">Disk Usage</span><span class="mdc-value" id="md-disk-val">--%</span></div>
+              <canvas class="mdc-chart" id="md-disk-chart" width="400" height="120"></canvas>
+              <div class="mdc-stats"><div><span class="mdc-stat-label">Min</span><span class="mdc-stat-val" id="md-disk-min">--</span></div><div><span class="mdc-stat-label">Avg</span><span class="mdc-stat-val" id="md-disk-avg">--</span></div><div><span class="mdc-stat-label">Max</span><span class="mdc-stat-val" id="md-disk-max">--</span></div><div><span class="mdc-stat-label">Now</span><span class="mdc-stat-val" id="md-disk-now">--</span></div></div>
+            </div>
+            <div class="metric-detail-card">
+              <div class="mdc-header"><span class="mdc-title">Network Traffic</span><span class="mdc-value" id="md-net-val">--</span></div>
+              <canvas class="mdc-chart" id="md-net-chart" width="400" height="120"></canvas>
+              <div class="mdc-stats"><div><span class="mdc-stat-label">In Peak</span><span class="mdc-stat-val" id="md-net-in-peak">--</span></div><div><span class="mdc-stat-label">Out Peak</span><span class="mdc-stat-val" id="md-net-out-peak">--</span></div><div><span class="mdc-stat-label">In Now</span><span class="mdc-stat-val" id="md-net-in-now">--</span></div><div><span class="mdc-stat-label">Out Now</span><span class="mdc-stat-val" id="md-net-out-now">--</span></div></div>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="panel-header"><h3>Raw Metrics Data</h3></div>
+            <div class="panel-body"><pre class="json-viewer" id="metrics-raw">Select a VPS to view metrics</pre></div>
+          </div>
+        </div>
+
+        <!-- Security View -->
+        <div id="view-security" class="view" style="display:none;">
+          <div class="panels-row">
+            <div class="panel">
+              <div class="panel-header">
+                <h3>Monarx Malware Scanner</h3>
+                <span class="badge badge-info" id="monarx-status-badge">Unknown</span>
+              </div>
+              <div class="panel-body">
+                <div id="monarx-content">
+                  <p class="placeholder">Select a VPS to view security status</p>
+                </div>
+                <div class="btn-group" id="monarx-actions" style="display:none;">
+                  <button class="btn btn-success btn-sm" id="monarx-install-btn">Install Monarx</button>
+                  <button class="btn btn-danger btn-sm" id="monarx-uninstall-btn">Uninstall Monarx</button>
+                </div>
+              </div>
+            </div>
+            <div class="panel">
+              <div class="panel-header">
+                <h3>Firewall Rules</h3>
+                <button class="btn btn-primary btn-sm" id="add-firewall-rule-btn">Add Rule</button>
+              </div>
+              <div class="panel-body" id="firewall-rules-list">
+                <p class="placeholder">No firewall selected</p>
+              </div>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="panel-header">
+              <h3>SSH Keys</h3>
+              <button class="btn btn-primary btn-sm" id="add-ssh-key-btn">Add Key</button>
+            </div>
+            <div class="panel-body" id="ssh-keys-list">
+              <p class="placeholder">No SSH keys found</p>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="panel-header">
+              <h3>Backups</h3>
+            </div>
+            <div class="panel-body" id="backups-list">
+              <p class="placeholder">Select a VPS to view backups</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Networking View -->
+        <div id="view-networking" class="view" style="display:none;">
+          <div class="panels-row">
+            <div class="panel">
+              <div class="panel-header">
+                <h3>Network Configuration</h3>
+              </div>
+              <div class="panel-body" id="network-config">
+                <p class="placeholder">Select a VPS to view network config</p>
+              </div>
+            </div>
+            <div class="panel">
+              <div class="panel-header">
+                <h3>PTR Records</h3>
+              </div>
+              <div class="panel-body" id="ptr-records">
+                <p class="placeholder">Select a VPS to view PTR records</p>
+              </div>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="panel-header">
+              <h3>Hostname & Nameservers</h3>
+              <button class="btn btn-primary btn-sm" id="edit-hostname-btn">Edit Hostname</button>
+            </div>
+            <div class="panel-body" id="hostname-info">
+              <p class="placeholder">Select a VPS to view hostname info</p>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="panel-header">
+              <h3>Firewalls</h3>
+              <button class="btn btn-primary btn-sm" id="create-firewall-btn">Create Firewall</button>
+            </div>
+            <div class="panel-body" id="firewalls-list">
+              <p class="placeholder">No firewalls found</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Snapshots View -->
+        <div id="view-snapshots" class="view" style="display:none;">
+          <div class="panel">
+            <div class="panel-header">
+              <h3>VM Snapshot</h3>
+              <div style="display:flex;gap:8px;">
+                <button class="btn btn-primary btn-sm" id="create-snapshot-btn">Create Snapshot</button>
+                <button class="btn btn-warning btn-sm" id="restore-snapshot-btn" style="display:none;">Restore</button>
+                <button class="btn btn-danger btn-sm" id="delete-snapshot-btn" style="display:none;">Delete</button>
+              </div>
+            </div>
+            <div class="panel-body" id="snapshot-content">
+              <p class="placeholder">Select a VPS to view snapshot status</p>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="panel-header">
+              <h3>Backups</h3>
+            </div>
+            <div class="panel-body" id="backups-list-snapshots">
+              <p class="placeholder">Select a VPS to view backups</p>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="panel-header">
+              <h3>Recovery Mode</h3>
+              <div style="display:flex;gap:8px;">
+                <button class="btn btn-warning btn-sm" id="start-recovery-btn">Start Recovery</button>
+                <button class="btn btn-danger btn-sm" id="stop-recovery-btn" style="display:none;">Stop Recovery</button>
+              </div>
+            </div>
+            <div class="panel-body" id="recovery-content">
+              <p class="placeholder">Select a VPS to view recovery status</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Docker View -->
+        <div id="view-docker" class="view" style="display:none;">
+          <div class="panel">
+            <div class="panel-header">
+              <h3>Docker Compose Projects</h3>
+              <div style="display:flex;gap:8px;">
+                <button class="btn btn-ghost btn-sm" id="open-portainer-btn" title="Open Portainer UI in a new tab">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-right:4px;"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+                  Portainer
+                </button>
+                <button class="btn btn-primary btn-sm" id="deploy-project-btn">Deploy Project</button>
+              </div>
+            </div>
+            <div class="panel-body" id="docker-projects">
+              <p class="placeholder">Select a VPS to view Docker projects</p>
+            </div>
+          </div>
+          <div class="panel" id="docker-containers-panel" style="display:none;">
+            <div class="panel-header">
+              <h3>Containers</h3>
+            </div>
+            <div class="panel-body" id="docker-containers">
+              <p class="placeholder">Select a project to view containers</p>
+            </div>
+          </div>
+          <div class="panel" id="docker-logs-panel" style="display:none;">
+            <div class="panel-header">
+              <h3>Project Logs</h3>
+            </div>
+            <div class="panel-body">
+              <pre class="json-viewer" id="docker-logs">Select a project to view logs</pre>
+            </div>
+          </div>
+        </div>
+
+        <!-- Templates View -->
+        <div id="view-templates" class="view" style="display:none;">
+          <div class="panels-row">
+            <div class="panel">
+              <div class="panel-header">
+                <h3>OS Templates</h3>
+              </div>
+              <div class="panel-body" id="templates-list">
+                <p class="placeholder">Loading templates...</p>
+              </div>
+            </div>
+            <div class="panel">
+              <div class="panel-header">
+                <h3>Data Centers</h3>
+              </div>
+              <div class="panel-body" id="data-centers-list">
+                <p class="placeholder">Loading data centers...</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Scripts View -->
+        <div id="view-scripts" class="view" style="display:none;">
+          <div class="panel">
+            <div class="panel-header">
+              <h3>Post-Install Scripts</h3>
+              <button class="btn btn-primary btn-sm" id="create-script-btn">New Script</button>
+            </div>
+            <div class="panel-body" id="scripts-list">
+              <p class="placeholder">Loading scripts...</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Actions View -->
+        <div id="view-actions" class="view" style="display:none;">
+          <div class="panel">
+            <div class="panel-header">
+              <h3>Action History</h3>
+              <button class="btn btn-ghost btn-sm" id="refresh-actions-btn">Refresh</button>
+            </div>
+            <div class="panel-body" id="actions-list">
+              <p class="placeholder">Select a VPS to view action history</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Ping View -->
+        <div id="view-ping" class="view" style="display:none;">
+          <div class="panel">
+            <div class="panel-header">
+              <h3>Ping Speed Test</h3>
+            </div>
+            <div class="panel-body">
+              <div style="display:flex;gap:8px;margin-bottom:16px;">
+                <input type="text" id="ping-host" class="form-control" placeholder="Enter IP or Hostname (e.g. google.com)" style="flex:1;">
+                <button class="btn btn-primary" id="ping-btn">Run Ping</button>
+              </div>
+              <pre class="json-viewer" id="ping-result">Results will appear here...</pre>
+            </div>
+          </div>
+        </div>
+
+        <!-- Configs View -->
+        <div id="view-configs" class="view" style="display:none;">
+          <div class="panel">
+            <div class="panel-header">
+              <h3>Server Configurations</h3>
+            </div>
+            <div class="panel-body">
+              <div style="display:flex;gap:8px;margin-bottom:16px;">
+                <select id="config-select" class="form-control" style="flex:1;">
+                  <option value="">Select a config file...</option>
+                </select>
+                <button class="btn btn-primary" id="load-config-btn">Load</button>
+                <button class="btn btn-success" id="save-config-btn" style="display:none;">Save Changes</button>
+              </div>
+              <div id="config-explanation" style="margin-bottom:16px; font-size:13px; color:var(--text-muted);"></div>
+              <textarea id="config-editor" class="form-control" style="width:100%;height:300px;font-family:monospace;display:none;"></textarea>
+            </div>
+          </div>
+        </div>
+
+        <!-- MiniSQL View -->
+        <div id="view-minisql" class="view" style="display:none;">
+          <div class="panel">
+            <div class="panel-header">
+              <h3>MiniSQL Query Editor</h3>
+            </div>
+            <div class="panel-body">
+              <textarea id="sql-query" class="form-control" placeholder="SELECT * FROM sqlite_master;" style="width:100%;height:100px;font-family:monospace;margin-bottom:16px;"></textarea>
+              <button class="btn btn-primary" id="run-sql-btn" style="margin-bottom:16px;">Run Query</button>
+              <pre class="json-viewer" id="sql-result">Results will appear here...</pre>
+            </div>
+          </div>
+        </div>
+
+        <!-- ═══════════════════════════════════════════════════ -->
+        <!-- CYBERSECURITY VIEW                                   -->
+        <!-- ═══════════════════════════════════════════════════ -->
+        <div id="view-cybersec" class="view" style="display:none;">
+          <!-- Security Score Header -->
+          <div class="cyber-header">
+            <div class="cyber-score-card">
+              <canvas id="security-score-canvas" width="180" height="120"></canvas>
+              <div class="cyber-score-info">
+                <div class="cyber-score-num-wrap">
+                  <span id="security-score-num" class="cyber-score-num">--</span>
+                  <span class="cyber-score-denom">/100</span>
+                </div>
+                <div id="security-grade" class="security-grade">?</div>
+                <div class="cyber-score-label">Security Score</div>
+                <div id="last-audit-time" style="color:var(--text-muted);font-size:11px">Never audited</div>
+              </div>
+            </div>
+            <div class="cyber-summary-stats">
+              <div class="cyber-stat">
+                <div class="cyber-stat-icon" style="color:#ef4444">🔨</div>
+                <div class="cyber-stat-val" id="attack-total">--</div>
+                <div class="cyber-stat-label">Total Attacks Logged</div>
+              </div>
+              <div class="cyber-stat">
+                <div class="cyber-stat-icon" style="color:#f59e0b">🛡️</div>
+                <div class="cyber-stat-val" id="cyber-bans-total">--</div>
+                <div class="cyber-stat-label">IPs Currently Banned</div>
+              </div>
+              <div class="cyber-stat">
+                <div class="cyber-stat-icon" style="color:#22c55e">🔥</div>
+                <div class="cyber-stat-val" id="cyber-ufw-status">--</div>
+                <div class="cyber-stat-label">Firewall Status</div>
+              </div>
+              <div class="cyber-stat">
+                <div class="cyber-stat-icon" style="color:#3b82f6">🖥️</div>
+                <div class="cyber-stat-val" id="cyber-open-ports">--</div>
+                <div class="cyber-stat-label">Open Ports</div>
+              </div>
+            </div>
+            <div class="cyber-actions">
+              <button class="btn btn-primary" id="run-audit-btn" onclick="runSecurityAudit(true)">🔍 Run Full Audit</button>
+              <button class="btn btn-ghost" onclick="loadAttackLogs()">📋 Refresh Logs</button>
+            </div>
+          </div>
+
+          <!-- Tabs -->
+          <div class="cyber-tabs">
+            <button class="cyber-tab active" data-subview="cyber-audit">🔍 Security Audit</button>
+            <button class="cyber-tab" data-subview="cyber-logs">📋 Attack Logs</button>
+            <button class="cyber-tab" data-subview="cyber-firewall">🔥 Firewall</button>
+          </div>
+
+          <!-- Audit Results -->
+          <div id="cyber-audit" class="cyber-subview">
+            <div class="cyber-two-col">
+              <div id="audit-results">
+                <p class="placeholder">Click "Run Full Audit" to scan your server security posture.</p>
+              </div>
+              <div class="cyber-attack-sidebar">
+                <div class="panel">
+                  <div class="panel-header"><h3>Top Attacker IPs</h3></div>
+                  <div class="panel-body">
+                    <div id="top-attacker-ips"><p class="placeholder">No data yet</p></div>
+                  </div>
+                </div>
+                <div class="panel" style="margin-top:16px">
+                  <div class="panel-header"><h3>Attack Breakdown</h3></div>
+                  <div class="panel-body">
+                    <div id="attack-types"><p class="placeholder">No data yet</p></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Attack Logs -->
+          <div id="cyber-logs" class="cyber-subview" style="display:none">
+            <div class="cyber-log-toolbar">
+              <select id="attack-filter-select" class="form-control" style="width:180px" onchange="cyberState.attackFilter=this.value;renderAttackLogs()">
+                <option value="all">All Events</option>
+                <option value="ssh_bruteforce">SSH Brute Force</option>
+                <option value="ufw_block">UFW Block</option>
+                <option value="ssh_login">SSH Login</option>
+                <option value="manual_ban">Manual Bans</option>
+              </select>
+              <button class="btn btn-ghost btn-sm" onclick="loadAttackLogs(500)">Load More (500)</button>
+              <div style="margin-left:auto;color:var(--text-muted);font-size:12px" id="log-count"></div>
+            </div>
+            <div id="attack-log-list" class="attack-log-list">
+              <p class="placeholder">Loading attack logs...</p>
+            </div>
+          </div>
+
+          <!-- Firewall Manager -->
+          <div id="cyber-firewall" class="cyber-subview" style="display:none">
+            <div id="firewall-detail">
+              <p class="placeholder">Loading firewall data...</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- ═══════════════════════════════════════════════════ -->
+        <!-- SECURITY VAULT (Bitwarden-ish)                       -->
+        <!-- ═══════════════════════════════════════════════════ -->
+        <div id="view-vault" class="view" style="display:none;">
+          <div class="vault-topbar">
+            <div style="display:flex;align-items:center;gap:12px">
+              <span style="font-size:24px">🔐</span>
+              <div>
+                <h2 style="margin:0;font-size:18px">Security Vault</h2>
+                <p style="margin:0;color:var(--text-muted);font-size:12px">AES-256-GCM encrypted · PBKDF2 key derivation · Local SQLite storage</p>
+              </div>
+            </div>
+            <div class="vault-topbar-actions">
+              <button class="btn btn-ghost btn-sm" onclick="openPasswordGenerator()">⚡ Password Generator</button>
+            </div>
+          </div>
+          <div id="vault-content">
+            <p class="placeholder">Loading vault...</p>
+          </div>
+        </div>
+
+        <!-- Settings View -->
+        <div id="view-settings" class="view" style="display:none;">
+          <div class="panel">
+            <div class="panel-header">
+              <h3>Dashboard Settings</h3>
+            </div>
+            <div class="panel-body">
+              <form id="settings-form" style="display: flex; flex-direction: column; gap: 16px; max-width: 600px;">
+                <div>
+                  <label style="display:block;margin-bottom:8px;font-weight:600;">Allowed Ports (comma-separated)</label>
+                  <input type="text" id="settings-ports" class="form-control" placeholder="80, 443, 6898">
+                  <div style="font-size:12px;color:var(--text-muted);margin-top:4px;">Define which ports exist for firewall and auditing features.</div>
+                </div>
+                <div>
+                  <label style="display:block;margin-bottom:8px;font-weight:600;">Auto-Refresh Interval (ms)</label>
+                  <input type="number" id="settings-refresh" class="form-control" placeholder="30000">
+                  <div style="font-size:12px;color:var(--text-muted);margin-top:4px;">How often metrics automatically update.</div>
+                </div>
+                <div>
+                  <button type="submit" class="btn btn-primary" id="save-settings-btn">Save Settings</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Modal -->
+  <div id="modal-overlay" class="modal-overlay" style="display:none;">
+    <div class="modal" id="modal">
+      <div class="modal-header">
+        <h3 id="modal-title">Modal</h3>
+        <button class="modal-close" id="modal-close">&times;</button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+      <div class="modal-footer" id="modal-footer"></div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast-container"></div>
+
+  <script type="module" src="js/main.js"></script>
+  <script src="cyber.js"></script>
+</body>
+</html>

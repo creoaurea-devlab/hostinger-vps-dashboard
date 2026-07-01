@@ -1,0 +1,16 @@
+[Unit]
+Description=SSH Connection Keeper v2 — keeps VPS connections alive
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+ExecStart=/home/creoaurea/Desktop/_CA_DEV_MASTER/VPS/_MOVE/scripts/ssh-keeper-v2.sh
+Restart=always
+RestartSec=10
+TimeoutStartSec=30
+User=creoaurea
+Group=creoaurea
+
+[Install]
+WantedBy=multi-user.target
