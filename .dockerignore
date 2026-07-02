@@ -1,0 +1,36 @@
+# Git
+.git
+.github
+.gitignore
+
+# Node dependencies (will be installed fresh inside the image)
+node_modules/
+dashboard/node_modules/
+
+# Environment — never bake secrets into the image
+.env
+configs/.env
+
+# Runtime data & generated artifacts (mount these as volumes)
+dashboard/data/
+.cybersecurityContext/
+logs/
+*.log
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+
+# Build / distribution
+dist/
+build/
+
+# Docker artifacts themselves
+Dockerfile
+docker-compose.yml
+.dockerignore
+DOCKER.md

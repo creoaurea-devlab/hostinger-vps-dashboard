@@ -1,0 +1,51 @@
+# ═══════════════════════════════════════════════════════════════════════════
+#  Hostinger VPS Dashboard — Docker Compose Stack
+#  Run with:
+#    docker compose up -d
+#  Stop with:
+#    docker compose down
+# ═══════════════════════════════════════════════════════════════════════════
+
+name: hostinger-vps-dashboard
+
+services:
+  dashboard:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: hostinger-vps-dashboard:latest
+    container_name: hostinger-vps-dashboard
+    restart: unless-stopped
+
+    # Load the same config file that the dashboard uses natively.
+    env_file:
+      - configs/.env
+
+    ports:
+      - "${DASHBOARD_PORT:-8080}:8080"
+
+    volumes:
+      # Persistent data (SQLite vault, caches, etc.)
+      - ./dashboard/data:/app/dashboard/data
+
+      # Security audit logs and reports
+      - ./.cybersecurityContext:/app/.cybersecurityContext
+
+      # Optional: remote SSH audit support
+      # Uncomment to mount your local SSH keys/config so the Cybersecurity
+      # module can audit a remote VPS via VPS_SSH_HOST or VPS_SSH_IP.
+      # - ~/.ssh:/app/.ssh:ro
+
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8080/api/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+
+    networks:
+      - hvd-network
+
+networks:
+  hvd-network:
+    driver: bridge

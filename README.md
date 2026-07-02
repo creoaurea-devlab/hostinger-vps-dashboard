@@ -5,6 +5,7 @@ Open-source VPS management dashboard for [Hostinger](https://www.hostinger.com).
 ![License](https://img.shields.io/badge/license-MIT-blue)
 ![Node](https://img.shields.io/badge/node-%3E%3D18-green)
 ![Platform](https://img.shields.io/badge/platform-Linux%20%7C%20macOS%20%7C%20Windows-lightgrey)
+![Docker](https://img.shields.io/badge/docker-ready-2496ED?logo=docker)
 
 ## Features
 
@@ -32,7 +33,7 @@ Open-source VPS management dashboard for [Hostinger](https://www.hostinger.com).
 ### Installation
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/hostinger-vps-dashboard.git
+git clone https://github.com/creoaurea/hostinger-vps-dashboard.git
 cd hostinger-vps-dashboard
 ```
 
@@ -86,6 +87,23 @@ chmod +x scripts/start.sh
 ./scripts/start.sh
 ```
 
+## Deploy with Docker
+
+A ready-to-use Docker stack is included. No local Node.js installation required.
+
+```bash
+# 1. Copy and edit the environment config
+cp configs/.env.example configs/.env
+# Add your HOSTINGER_API_TOKEN to configs/.env
+
+# 2. Build and start the container
+docker compose up -d --build
+```
+
+The dashboard will be available at `http://localhost:8080`.
+
+For full options — SSH audit mounts, updates, production hardening, and troubleshooting — see [DOCKER.md](DOCKER.md).
+
 ## Project Structure
 
 ```
@@ -132,6 +150,11 @@ hostinger-vps-dashboard/
 ├── scripts/
 │   ├── start.sh               # Web dashboard launcher
 │   └── start_electron.sh      # Electron launcher
+├── Dockerfile                 # Production Docker image
+├── docker-compose.yml         # Docker Compose stack
+├── docker-entrypoint.sh       # Container startup / privilege drop
+├── .dockerignore              # Docker build exclusions
+├── DOCKER.md                  # Docker deployment guide
 └── README.md
 ```
 
